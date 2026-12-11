@@ -381,6 +381,27 @@
     });
   })();
 
+
+  /* ---------- Full view: F toggles fullscreen, Esc exits (keyboard only) ---------- */
+  (function(){
+    var root = document.documentElement;
+    if (!(root.requestFullscreen || root.webkitRequestFullscreen)) return;
+    function isFull(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'f' && e.key !== 'F') return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      var t = e.target, tag = t && t.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+      e.preventDefault();
+      if (isFull()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+      else {
+        var r = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+        if (r && r.catch) r.catch(function(){});
+      }
+    });
+    document.addEventListener('fullscreenchange', function(){ if (ST) setTimeout(function(){ ST.refresh(); }, 200); });
+  })();
+
   /* ---------- Copy email ---------- */
   var toast = $('#toast'), tt;
   function say(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('show'); }, 2200); }
