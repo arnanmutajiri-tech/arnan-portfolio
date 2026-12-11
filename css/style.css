@@ -35,7 +35,7 @@ html.lenis,html.lenis body{height:auto}
   mask-image:radial-gradient(circle at 50% 50%,transparent var(--hole),#000 calc(var(--hole) + 1px))}
 .intro-on .intro{display:flex}
 .intro-row{display:flex;align-items:center;gap:clamp(14px,3vw,40px)}
-.intro-word{font-family:var(--display);font-size:clamp(44px,9vw,150px);letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.intro-word{font-family:var(--display);font-size:clamp(40px,6.4vw,112px);white-space:nowrap;letter-spacing:.01em;text-transform:uppercase;line-height:1}
 .intro-r{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .intro-dot{width:clamp(70px,11vw,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--ember2),var(--ember) 45%,#a8240a);box-shadow:0 0 80px rgba(255,91,46,.55),0 0 0 1px rgba(255,255,255,.08) inset;transform:scale(0)}
 .intro-count{position:absolute;right:var(--pad);bottom:var(--pad);font-family:var(--display);font-size:clamp(28px,4vw,56px);color:var(--mute)}
@@ -99,10 +99,11 @@ html.lenis,html.lenis body{height:auto}
 .rm .hero-stage,.no-pin .hero-stage{position:relative;min-height:100svh}
 .hero-glow{position:absolute;left:50%;top:50%;width:70vmax;height:70vmax;margin:-35vmax 0 0 -35vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,91,46,.28),rgba(255,91,46,.06) 40%,transparent 65%);pointer-events:none;will-change:transform}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);pointer-events:none}
-.hero-name{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);pointer-events:none;font-weight:400}
+.hero-name{position:absolute;inset:0;margin:0;display:flex;align-items:flex-start;padding-top:17vh!important;justify-content:space-between;padding:0 var(--pad);pointer-events:none;font-weight:400}
 .hn{font-family:var(--display);font-size:clamp(72px,17vw,300px);line-height:.85;letter-spacing:-.005em;display:block}
 .hn-1{color:var(--ink)}
 .hn-2{color:transparent;-webkit-text-stroke:2px rgba(242,239,234,.85)}
+.hn-3{position:absolute;left:0;right:0;bottom:20vh;z-index:4;text-align:center;font-size:clamp(64px,12.5vw,220px);color:var(--ember);text-shadow:0 10px 40px rgba(0,0,0,.35)}
 .portrait{position:relative;z-index:3;width:min(36vw,520px);aspect-ratio:900/1289;perspective:900px;margin-top:4vh}
 .portrait canvas{width:100%;height:100%;will-change:transform}
 .hero-meta{position:absolute;z-index:4;bottom:clamp(24px,5vh,56px);max-width:320px;font-size:15px;color:#cfccc6}
@@ -128,9 +129,10 @@ html.lenis,html.lenis body{height:auto}
 /* ---------- About ---------- */
 .about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,100px);align-items:center;padding:clamp(60px,10vh,120px) var(--pad);max-width:1400px;margin:0 auto}
 .about-photo{position:relative;border-radius:var(--r);overflow:hidden;transform-style:preserve-3d;will-change:transform}
-.about-photo img{width:100%;height:auto;filter:grayscale(.15) contrast(1.02);transition:filter .5s}
-.about-photo:hover img{filter:none}
-.about-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,11,12,.6));pointer-events:none}
+.about-photo img{width:100%;height:auto}
+.about-gl{position:absolute;inset:0;width:100%;height:100%}
+.about-photo.gl-on img{visibility:hidden}
+.about-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 78%,rgba(11,11,12,.45));pointer-events:none;z-index:1}
 .about-tag{position:absolute;left:16px;bottom:16px;z-index:2;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(18,18,20,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line)}
 .about-copy p{color:#cfccc6;max-width:620px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;border-top:1px solid var(--line);padding-top:28px}
@@ -291,7 +293,10 @@ html.lenis,html.lenis body{height:auto}
   .nav-cta{display:none}
   .hero{height:260vh}
   .hero-name{flex-direction:column;justify-content:flex-start;align-items:stretch;padding-top:96px;gap:0}
-  .hn{font-size:24vw;line-height:.86}
+  .hero-name{padding-top:96px!important}
+  .hn{font-size:22vw;line-height:.86}
+  .hn-3{position:static;text-align:left;font-size:20vw}
+  .intro-row{flex-direction:column;gap:14px}
   .hn-2{text-align:right;-webkit-text-stroke-width:1.5px}
   .portrait{width:min(66vw,340px);margin-top:16vh}
   .hero-meta{bottom:18px;max-width:none}
@@ -371,3 +376,4 @@ html.lenis,html.lenis body{height:auto}
 }
 .reading body{overflow:hidden}
 .comic-info{position:relative;z-index:5}
+.about-tag{z-index:2}

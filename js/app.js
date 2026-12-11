@@ -97,8 +97,8 @@
       try{ sessionStorage.setItem('ag-intro','1'); }catch(e){}
       if (lenis) lenis.start();
     }});
-    tl.from('.intro-l',{xPercent:-70, autoAlpha:0, duration:1, ease:'expo.out'},0)
-      .from('.intro-r',{xPercent:70, autoAlpha:0, duration:1, ease:'expo.out'},0)
+    tl.from('.intro-l',{xPercent:-40, autoAlpha:0, duration:1, ease:'expo.out'},0)
+      .from('.intro-r',{xPercent:40, autoAlpha:0, duration:1, ease:'expo.out'},0)
       .to('.intro-dot',{scale:1, duration:.8, ease:'back.out(1.7)'},.15)
       .to(o,{n:100, duration:1.35, ease:'power2.inOut', onUpdate:function(){ cnt.textContent = String(Math.round(o.n)).padStart(2,'0'); }},0)
       .to('.intro-word',{autoAlpha:0, duration:.35, ease:'power2.in'},1.3)
@@ -114,6 +114,7 @@
     if (rm || !gsap) return;
     gsap.from('.hn-1',{xPercent:-25, autoAlpha:0, duration:1.4, ease:'expo.out'});
     gsap.from('.hn-2',{xPercent:25, autoAlpha:0, duration:1.4, ease:'expo.out'});
+    gsap.from('.hn-3',{yPercent:60, autoAlpha:0, duration:1.4, delay:.15, ease:'expo.out'});
     gsap.from('.hero-meta,.scroll-cue',{y:30, autoAlpha:0, duration:1, delay:.5, stagger:.1, ease:'power3.out'});
   }
   var introDone = false, headReady = false;
@@ -137,6 +138,7 @@
     htl.to('.hero-meta,.scroll-cue',{autoAlpha:0, y:-20, duration:.12},.03)
        .to('.hn-1',{xPercent:-40, autoAlpha:.12, duration:.32},.04)
        .to('.hn-2',{xPercent:40, autoAlpha:.12, duration:.32},.04)
+       .to('.hn-3',{yPercent:50, autoAlpha:0, duration:.2},.04)
        .to(portrait,{scale:1.06, duration:.35},.04)
        .fromTo('.hc-1',{autoAlpha:0, y:40},{autoAlpha:1, y:0, duration:.1},.16)
        .to('.hc-1',{autoAlpha:0, y:-40, duration:.08},.4)
