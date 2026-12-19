@@ -1,7 +1,7 @@
 /* Arnan's portfolio service worker. Generated: do not edit the lists by hand.
    Core files are saved on the first visit, comics a little later, so the
    whole site keeps working with no internet. */
-var VERSION = '52a071358e';
+var VERSION = 'e82f715c86';
 var CORE = 'ag-core-' + VERSION;
 var COMICS = 'ag-comics-' + VERSION;
 var CORE_FILES = [
@@ -10,6 +10,7 @@ var CORE_FILES = [
 "manifest.webmanifest",
 "css/style.css",
 "docs/a-level-graduation-2025.pdf",
+"docs/alu-trimester-1-results-2026.pdf",
 "docs/alx-certificate.pdf",
 "docs/alx-cyber-security.pdf",
 "docs/alx-freelancer-academy.pdf",
@@ -35,6 +36,8 @@ var CORE_FILES = [
 "img/og.jpg",
 "img/p-afriq-2.jpg",
 "img/p-afriq.jpg",
+"img/p-apad-2.jpg",
+"img/p-apad.jpg",
 "img/p-f1-2.jpg",
 "img/p-f1.jpg",
 "js/about3d.js",
