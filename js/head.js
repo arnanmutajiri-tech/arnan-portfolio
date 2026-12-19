@@ -1,4 +1,4 @@
-/* Dot portrait: assembles on load, breaks apart under the cursor, explodes on scroll. */
+/* Pixel-block portrait: assembles on load, breaks apart under the cursor, explodes on scroll. */
 (function(){
   'use strict';
   var Head = {ready:false};
@@ -8,9 +8,6 @@
   var ptr = {x:-9999, y:-9999, in:false}, explode = 0, running = false, born = 0, assembling = false;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var EMBER = '255,91,46';
-  // dot colour (bright end) and the dim end it fades to
-  var DOT = (document.documentElement.getAttribute('data-dot') || '236,240,255').split(',').map(Number);
-  var LV = 24, sprites = [];
 
   function rand(a,b){return a + Math.random()*(b-a);}
 
@@ -46,9 +43,8 @@
     sctx.fillStyle = g4; sctx.fillRect(0, 0, src.width, src.height);
     sctx.globalCompositeOperation = 'source-over';
 
-    T = fine ? 7 : 8;
-    if (W < 360) T = 7;
-    makeSprites();
+    T = fine ? 11 : 14;
+    if (W < 360) T = 12;
     var cols = Math.ceil(W/T), rows = Math.ceil(H/T);
     var data = sctx.getImageData(0,0,src.width,src.height).data, sw = src.width;
     var old = tiles; tiles = [];
@@ -57,33 +53,14 @@
       var hx = c*T, hy = r*T;
       var px = Math.min(sw-1, Math.round((hx+T/2)*dpr)), py = Math.min(src.height-1, Math.round((hy+T/2)*dpr));
       var i = (py*sw+px)*4, a = data[i+3], lum = (data[i]+data[i+1]+data[i+2])/3 * (a/255);
-      var lv = Math.max(0, Math.min(1, (lum - 18) / 200)); lv = Math.pow(lv, .8);
       var ang = Math.atan2(hy-cy, hx-cx) + rand(-.6,.6);
       var t = {hx:hx, hy:hy, ox:0, oy:0, vx:0, vy:0, lum:lum,
         dx:Math.cos(ang), dy:Math.sin(ang), sp:rand(.35,1.25), rnd:Math.random(), rot:rand(-1,1),
-        delay: rand(0,.55) + (r/rows)*.45, alpha:1, solid: lum > 26,
-        lv: Math.min(LV-1, Math.round(lv*(LV-1))), jx: rand(-.18,.18)*T, jy: rand(-.18,.18)*T};
+        delay: rand(0,.55) + (r/rows)*.45, alpha:1, solid: lum > 22};
       tiles.push(t);
     }
     Head.ready = true;
     kick();
-  }
-
-  // one soft round dot per brightness level: brighter = bigger and lighter
-  function makeSprites(){
-    sprites = [];
-    var S = Math.ceil(T*dpr*1.6);
-    for (var l=0; l<LV; l++){
-      var c = document.createElement('canvas'); c.width = c.height = S;
-      var x = c.getContext('2d'), v = l/(LV-1), rad = T*dpr*(.1 + .36*Math.sqrt(v));
-      var cr = Math.round(DOT[0]*(.28+.72*v)), cg = Math.round(DOT[1]*(.28+.72*v)), cb = Math.round(DOT[2]*(.32+.68*v));
-      var g = x.createRadialGradient(S/2,S/2,0,S/2,S/2,rad*1.35);
-      g.addColorStop(0,'rgba('+cr+','+cg+','+cb+','+(.5+.5*v)+')');
-      g.addColorStop(.7,'rgba('+cr+','+cg+','+cb+','+(.45+.5*v)+')');
-      g.addColorStop(1,'rgba('+cr+','+cg+','+cb+',0)');
-      x.fillStyle = g; x.beginPath(); x.arc(S/2,S/2,rad*1.35,0,Math.PI*2); x.fill();
-      sprites.push(c);
-    }
   }
 
   Head.assemble = function(){
@@ -132,33 +109,44 @@
 
   function draw(rest){
     ctx.clearRect(0,0,W,H);
-    var p = explode, ep = Math.pow(p, 1.35), maxD = Math.max(W,H)*1.15, R = fine ? 95 : 80;
-    var S = T*1.6, half = S/2;
+    if (rest && explode === 0 && !ptr.in){
+      ctx.drawImage(src, 0, 0, W, H);
+      return;
+    }
+    var p = explode, ep = Math.pow(p, 1.35), maxD = Math.max(W,H)*1.15, Td = T*dpr;
+    var wire = p > .08, R = fine ? 95 : 80;
     for (var i=0;i<tiles.length;i++){
       var t = tiles[i];
-      if (!t.solid) continue;
+      if (!t.solid && p > 0) continue;
       if (t.alpha <= 0) continue;
-      var x = t.hx + T/2 + t.jx + t.ox + t.dx*ep*maxD*t.sp, y = t.hy + T/2 + t.jy + t.oy + t.dy*ep*maxD*t.sp;
+      var x = t.hx + t.ox + t.dx*ep*maxD*t.sp, y = t.hy + t.oy + t.dy*ep*maxD*t.sp;
       var a = t.alpha * (p > .62 ? Math.max(0, 1 - (p-.62)/.38) : 1);
       if (a <= .01) continue;
-      var lv = t.lv, sc = 1;
-      if (p > 0) sc = 1 - ep*.35*t.rnd;
-      // pushed dots glow brighter, a few catch the ember accent
-      var pushed = ptr.in && p < .02 ? Math.min(1, (Math.abs(t.ox) + Math.abs(t.oy))/40) : 0;
-      if (pushed > 0) lv = Math.min(LV-1, lv + Math.round(pushed*8));
-      ctx.globalAlpha = a;
-      ctx.drawImage(sprites[lv], x - half*sc, y - half*sc, S*sc, S*sc);
-      if (pushed > .1 && t.rnd < .14){
-        ctx.globalAlpha = pushed*.9; ctx.fillStyle = 'rgb('+EMBER+')';
-        ctx.beginPath(); ctx.arc(x, y, T*.32*sc, 0, Math.PI*2); ctx.fill();
+      var s = p > 0 ? T*(1 - ep*.35*t.rnd) : T;
+      ctx.globalAlpha = wire && t.rnd < p*1.3 ? a*.35 : a;
+      ctx.drawImage(src, t.hx*dpr, t.hy*dpr, Td, Td, x, y, s + .6, s + .6);
+      if (wire && t.rnd < p*1.3){
+        ctx.globalAlpha = a*.85;
+        ctx.strokeStyle = t.rnd < .12 ? 'rgba('+EMBER+',1)' : 'rgba(242,239,234,.7)';
+        ctx.lineWidth = 1; ctx.strokeRect(x+.5, y+.5, s-1, s-1);
+      }
+      // hovered blocks: some light up in ember, some become outlined voxels
+      if (ptr.in && p < .02){
+        var ox = Math.abs(t.ox) + Math.abs(t.oy);
+        if (ox > 4){
+          var f = Math.min(1, ox/40);
+          if (t.rnd < .22){ ctx.globalAlpha = f*.85; ctx.fillStyle = 'rgb('+EMBER+')'; ctx.fillRect(x, y, s, s); }
+          else if (t.rnd < .45){ ctx.globalAlpha = f; ctx.strokeStyle = 'rgba(242,239,234,.8)'; ctx.strokeRect(x+.5, y+.5, s-1, s-1); }
+          else if (t.rnd > .9){ ctx.globalAlpha = f*.9; ctx.fillStyle = '#0b0b0c'; ctx.fillRect(x, y, s, s); }
+        }
       }
     }
     ctx.globalAlpha = 1;
-    // soft light that follows the pointer
+    // warm light that follows the pointer
     if (ptr.in && p < .3){
-      ctx.globalCompositeOperation = 'lighter';
-      var g = ctx.createRadialGradient(ptr.x, ptr.y, 0, ptr.x, ptr.y, R*2.2);
-      g.addColorStop(0,'rgba('+DOT.join(',')+',.10)'); g.addColorStop(1,'rgba('+DOT.join(',')+',0)');
+      ctx.globalCompositeOperation = 'overlay';
+      var g = ctx.createRadialGradient(ptr.x, ptr.y, 0, ptr.x, ptr.y, R*2.4);
+      g.addColorStop(0,'rgba('+EMBER+',.75)'); g.addColorStop(1,'rgba('+EMBER+',0)');
       ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
       ctx.globalCompositeOperation = 'source-over';
     }
