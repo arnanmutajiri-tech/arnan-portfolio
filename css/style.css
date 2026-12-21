@@ -406,3 +406,4 @@ html.lenis,html.lenis body{height:auto}
 .ap-1{grid-row:1 / span 2}
 .ap:hover{transform:translateY(-4px)}
 @media (max-width:760px){.awards-in{grid-template-columns:1fr}}
+.foot{padding-right:calc(var(--pad) + 64px)}
