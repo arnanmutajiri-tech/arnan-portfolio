@@ -1,7 +1,7 @@
 /* Arnan's portfolio service worker. Generated: do not edit the lists by hand.
    Core files are saved on the first visit, comics a little later, so the
    whole site keeps working with no internet. */
-var VERSION = '7dc2e3288f';
+var VERSION = 'c1b6b487bd';
 var CORE = 'ag-core-' + VERSION;
 var COMICS = 'ag-comics-' + VERSION;
 var CORE_FILES = [
@@ -44,6 +44,8 @@ var CORE_FILES = [
 "img/p-ganza.jpg",
 "img/p-inyange-2.jpg",
 "img/p-inyange.jpg",
+"img/p-maison-arnan-2.jpg",
+"img/p-maison-arnan.jpg",
 "img/p-robot-2.jpg",
 "img/p-robot.jpg",
 "img/p-rwandair-2.jpg",
