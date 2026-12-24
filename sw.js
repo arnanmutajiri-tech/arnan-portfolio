@@ -1,7 +1,7 @@
 /* Arnan's portfolio service worker. Generated: do not edit the lists by hand.
    Core files are saved on the first visit, comics a little later, so the
    whole site keeps working with no internet. */
-var VERSION = 'a108c1453b';
+var VERSION = '69fef893b4';
 var CORE = 'ag-core-' + VERSION;
 var COMICS = 'ag-comics-' + VERSION;
 var CORE_FILES = [
