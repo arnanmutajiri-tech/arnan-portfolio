@@ -1,126 +1,516 @@
-/* Arnan's portfolio service worker. Generated: do not edit the lists by hand.
-   Core files are saved on the first visit, comics a little later, so the
-   whole site keeps working with no internet. */
-var VERSION = 'd79b8dde56';
-var CORE = 'ag-core-' + VERSION;
-var COMICS = 'ag-comics-' + VERSION;
-var CORE_FILES = [
-"./",
-"favicon.svg",
-"manifest.webmanifest",
-"css/style.css",
-"docs/a-level-graduation-2025.pdf",
-"docs/alu-trimester-1-results-2026.pdf",
-"docs/alx-certificate.pdf",
-"docs/alx-cyber-security.pdf",
-"docs/alx-freelancer-academy.pdf",
-"docs/best-organised-project-2024.pdf",
-"docs/boys-camp-2025.pdf",
-"docs/diploma-science-distinction-2025.pdf",
-"docs/mother-mary-internship-2024.pdf",
-"docs/rwanda-fda-internship-2024.pdf",
-"docs/youth-digital-literacy-2023.pdf",
-"fonts/anton-latin-400-normal.woff2",
-"fonts/instrument-serif-latin-400-italic.woff2",
-"fonts/instrument-serif-latin-400-normal.woff2",
-"fonts/manrope-latin-wght-normal.woff2",
-"img/apple-touch-icon.png",
-"img/arnan-bw.jpg",
-"img/arnan-colour-depth.png",
-"img/arnan-colour.jpg",
-"img/cover-level-zero.webp",
-"img/cover-spike.webp",
-"img/icon-192.png",
-"img/icon-512.png",
-"img/icon-maskable-512.png",
-"img/og.jpg",
-"img/p-afriq-2.jpg",
-"img/p-afriq.jpg",
-"img/p-apad-2.jpg",
-"img/p-apad.jpg",
-"img/p-f1-2.jpg",
-"img/p-f1.jpg",
-"img/p-ganza-2.jpg",
-"img/p-ganza.jpg",
-"img/p-inyange-2.jpg",
-"img/p-inyange.jpg",
-"img/p-isiganwa-2.jpg",
-"img/p-isiganwa.jpg",
-"img/p-maison-arnan-2.jpg",
-"img/p-maison-arnan.jpg",
-"img/p-robot-2.jpg",
-"img/p-robot.jpg",
-"img/p-rwandair-2.jpg",
-"img/p-rwandair.jpg",
-"img/p-sixfold-2.jpg",
-"img/p-sixfold.jpg",
-"img/p-umucyo-2.jpg",
-"img/p-umucyo.jpg",
-"img/p-visit-2.jpg",
-"img/p-visit.jpg",
-"img/vb-arnan.webp",
-"img/vb-medals.webp",
-"img/vb-trophy.webp",
-"js/about3d.js",
-"js/app.js",
-"js/boot.js",
-"js/head.js",
-"js/pwa.js",
-"vendor/ScrollTrigger.min.js",
-"vendor/gsap.min.js",
-"vendor/lenis.min.js",
-"vendor/matter.min.js"
-];
-var COMIC_FILES = ["comics/level-zero/001.webp", "comics/level-zero/002.webp", "comics/level-zero/003.webp", "comics/level-zero/004.webp", "comics/level-zero/005.webp", "comics/level-zero/006.webp", "comics/level-zero/007.webp", "comics/level-zero/008.webp", "comics/level-zero/009.webp", "comics/level-zero/010.webp", "comics/level-zero/011.webp", "comics/level-zero/012.webp", "comics/level-zero/013.webp", "comics/level-zero/014.webp", "comics/level-zero/015.webp", "comics/level-zero/016.webp", "comics/level-zero/017.webp", "comics/level-zero/018.webp", "comics/level-zero/019.webp", "comics/level-zero/020.webp", "comics/level-zero/021.webp", "comics/level-zero/022.webp", "comics/level-zero/023.webp", "comics/level-zero/024.webp", "comics/level-zero/025.webp", "comics/level-zero/026.webp", "comics/level-zero/027.webp", "comics/level-zero/028.webp", "comics/level-zero/029.webp", "comics/level-zero/030.webp", "comics/level-zero/031.webp", "comics/level-zero/032.webp", "comics/level-zero/033.webp", "comics/level-zero/034.webp", "comics/level-zero/035.webp", "comics/level-zero/036.webp", "comics/level-zero/037.webp", "comics/level-zero/038.webp", "comics/level-zero/039.webp", "comics/level-zero/040.webp", "comics/level-zero/041.webp", "comics/level-zero/042.webp", "comics/level-zero/043.webp", "comics/level-zero/044.webp", "comics/level-zero/045.webp", "comics/level-zero/046.webp", "comics/level-zero/047.webp", "comics/level-zero/048.webp", "comics/level-zero/049.webp", "comics/level-zero/050.webp", "comics/level-zero/051.webp", "comics/level-zero/052.webp", "comics/level-zero/053.webp", "comics/level-zero/054.webp", "comics/level-zero/055.webp", "comics/level-zero/056.webp", "comics/level-zero/057.webp", "comics/level-zero/058.webp", "comics/level-zero/059.webp", "comics/level-zero/060.webp", "comics/level-zero/061.webp", "comics/level-zero/062.webp", "comics/level-zero/063.webp", "comics/level-zero/064.webp", "comics/level-zero/065.webp", "comics/level-zero/066.webp", "comics/level-zero/067.webp", "comics/level-zero/068.webp", "comics/level-zero/069.webp", "comics/level-zero/070.webp", "comics/level-zero/071.webp", "comics/level-zero/072.webp", "comics/level-zero/073.webp", "comics/level-zero/074.webp", "comics/level-zero/075.webp", "comics/level-zero/076.webp", "comics/level-zero/077.webp", "comics/level-zero/078.webp", "comics/level-zero/079.webp", "comics/level-zero/080.webp", "comics/level-zero/081.webp", "comics/level-zero/082.webp", "comics/level-zero/083.webp", "comics/level-zero/084.webp", "comics/level-zero/085.webp", "comics/level-zero/086.webp", "comics/level-zero/087.webp", "comics/level-zero/088.webp", "comics/level-zero/089.webp", "comics/level-zero/090.webp", "comics/level-zero/091.webp", "comics/level-zero/092.webp", "comics/level-zero/093.webp", "comics/level-zero/094.webp", "comics/level-zero/095.webp", "comics/level-zero/096.webp", "comics/level-zero/097.webp", "comics/level-zero/098.webp", "comics/level-zero/099.webp", "comics/level-zero/100.webp", "comics/level-zero/101.webp", "comics/level-zero/102.webp", "comics/level-zero/103.webp", "comics/level-zero/104.webp", "comics/level-zero/105.webp", "comics/level-zero/106.webp", "comics/level-zero/107.webp", "comics/level-zero/108.webp", "comics/level-zero/109.webp", "comics/level-zero/110.webp", "comics/level-zero/111.webp", "comics/level-zero/112.webp", "comics/level-zero/113.webp", "comics/level-zero/114.webp", "comics/level-zero/115.webp", "comics/level-zero/116.webp", "comics/level-zero/117.webp", "comics/level-zero/118.webp", "comics/level-zero/119.webp", "comics/level-zero/120.webp", "comics/level-zero/121.webp", "comics/level-zero/122.webp", "comics/level-zero/123.webp", "comics/level-zero/124.webp", "comics/level-zero/125.webp", "comics/level-zero/126.webp", "comics/level-zero/127.webp", "comics/level-zero/128.webp", "comics/level-zero/129.webp", "comics/level-zero/130.webp", "comics/level-zero/131.webp", "comics/level-zero/132.webp", "comics/level-zero/133.webp", "comics/level-zero/134.webp", "comics/level-zero/135.webp", "comics/level-zero/136.webp", "comics/level-zero/137.webp", "comics/level-zero/138.webp", "comics/level-zero/139.webp", "comics/level-zero/140.webp", "comics/level-zero/141.webp", "comics/level-zero/142.webp", "comics/level-zero/143.webp", "comics/level-zero/144.webp", "comics/level-zero/145.webp", "comics/level-zero/146.webp", "comics/level-zero/147.webp", "comics/level-zero/148.webp", "comics/level-zero/149.webp", "comics/level-zero/150.webp", "comics/level-zero/151.webp", "comics/level-zero/152.webp", "comics/level-zero/153.webp", "comics/level-zero/154.webp", "comics/level-zero/155.webp", "comics/level-zero/156.webp", "comics/level-zero/157.webp", "comics/level-zero/158.webp", "comics/level-zero/159.webp", "comics/level-zero/160.webp", "comics/level-zero/161.webp", "comics/level-zero/162.webp", "comics/level-zero/163.webp", "comics/level-zero/164.webp", "comics/level-zero/165.webp", "comics/level-zero/166.webp", "comics/level-zero/167.webp", "comics/level-zero/168.webp", "comics/level-zero/169.webp", "comics/level-zero/170.webp", "comics/level-zero/171.webp", "comics/level-zero/172.webp", "comics/level-zero/173.webp", "comics/level-zero/174.webp", "comics/level-zero/175.webp", "comics/level-zero/176.webp", "comics/level-zero/177.webp", "comics/level-zero/178.webp", "comics/level-zero/179.webp", "comics/level-zero/180.webp", "comics/level-zero/181.webp", "comics/level-zero/182.webp", "comics/level-zero/183.webp", "comics/level-zero/184.webp", "comics/level-zero/185.webp", "comics/level-zero/186.webp", "comics/level-zero/187.webp", "comics/level-zero/188.webp", "comics/level-zero/189.webp", "comics/level-zero/190.webp", "comics/level-zero/191.webp", "comics/level-zero/192.webp", "comics/level-zero/193.webp", "comics/level-zero/194.webp", "comics/level-zero/195.webp", "comics/level-zero/196.webp", "comics/level-zero/197.webp", "comics/level-zero/198.webp", "comics/level-zero/199.webp", "comics/level-zero/200.webp", "comics/level-zero/201.webp", "comics/level-zero/202.webp", "comics/level-zero/203.webp", "comics/level-zero/204.webp", "comics/level-zero/205.webp", "comics/level-zero/206.webp", "comics/level-zero/207.webp", "comics/level-zero/208.webp", "comics/level-zero/209.webp", "comics/level-zero/210.webp", "comics/spike/001.webp", "comics/spike/002.webp", "comics/spike/003.webp", "comics/spike/004.webp", "comics/spike/005.webp", "comics/spike/006.webp", "comics/spike/007.webp", "comics/spike/008.webp", "comics/spike/009.webp", "comics/spike/010.webp", "comics/spike/011.webp", "comics/spike/012.webp", "comics/spike/013.webp", "comics/spike/014.webp", "comics/spike/015.webp", "comics/spike/016.webp", "comics/spike/017.webp", "comics/spike/018.webp", "comics/spike/019.webp", "comics/spike/020.webp", "comics/spike/021.webp", "comics/spike/022.webp", "comics/spike/023.webp", "comics/spike/024.webp", "comics/spike/025.webp", "comics/spike/026.webp", "comics/spike/027.webp", "comics/spike/028.webp", "comics/spike/029.webp", "comics/spike/030.webp", "comics/spike/031.webp", "comics/spike/032.webp", "comics/spike/033.webp", "comics/spike/034.webp", "comics/spike/035.webp", "comics/spike/036.webp", "comics/spike/037.webp", "comics/spike/038.webp", "comics/spike/039.webp", "comics/spike/040.webp", "comics/spike/041.webp", "comics/spike/042.webp", "comics/spike/043.webp", "comics/spike/044.webp", "comics/spike/045.webp", "comics/spike/046.webp", "comics/spike/047.webp", "comics/spike/048.webp", "comics/spike/049.webp", "comics/spike/050.webp", "comics/spike/051.webp", "comics/spike/052.webp", "comics/spike/053.webp", "comics/spike/054.webp", "comics/spike/055.webp", "comics/spike/056.webp", "comics/spike/057.webp", "comics/spike/058.webp", "comics/spike/059.webp", "comics/spike/060.webp"];
+/* Offline copy of this site. GENERATED by gensw.mjs: do not edit by hand.
+   - Pages and code: always from the internet when there is one, saved copy when there isn't.
+   - Pictures and fonts: saved copy first. Every file has a fingerprint, so a changed
+     picture is downloaded again and an unchanged one never is.
+   - Films, comics and other big files: saved once the visitor has opened them. */
+var NAME = 'arnan';
+var VERSION = '3430f0dfbc';
+var CLEAN = true;
+var OLD = ['ag-core-', 'ag-comics-', 'f1-core-', 'f1-video-'];
+// path: [fingerprint, group]  c = pages, code, fonts  p = pictures  d = documents  x = big files
+var FILES = {
+"comics/level-zero/001.webp": ["ef4abc8932","x"],
+"comics/level-zero/002.webp": ["c7edb1e723","x"],
+"comics/level-zero/003.webp": ["724027ad26","p"],
+"comics/level-zero/004.webp": ["a4caecd54c","p"],
+"comics/level-zero/005.webp": ["495e5a0fa3","x"],
+"comics/level-zero/006.webp": ["1523e95a86","x"],
+"comics/level-zero/007.webp": ["93f4b93056","x"],
+"comics/level-zero/008.webp": ["5eb033f164","x"],
+"comics/level-zero/009.webp": ["d93ce08b1c","x"],
+"comics/level-zero/010.webp": ["9b6e73d3a8","p"],
+"comics/level-zero/011.webp": ["19644f9e48","x"],
+"comics/level-zero/012.webp": ["00cfbb15a4","x"],
+"comics/level-zero/013.webp": ["02ac729c06","x"],
+"comics/level-zero/014.webp": ["b3dd20c230","x"],
+"comics/level-zero/015.webp": ["e8db7e3abf","x"],
+"comics/level-zero/016.webp": ["354860ecc2","x"],
+"comics/level-zero/017.webp": ["2019da77ec","x"],
+"comics/level-zero/018.webp": ["5a74169f62","x"],
+"comics/level-zero/019.webp": ["f9002c08e7","x"],
+"comics/level-zero/020.webp": ["4f836d9950","x"],
+"comics/level-zero/021.webp": ["20c7f77125","x"],
+"comics/level-zero/022.webp": ["786b5be776","x"],
+"comics/level-zero/023.webp": ["82eb3d5b80","x"],
+"comics/level-zero/024.webp": ["3fcbc11d43","x"],
+"comics/level-zero/025.webp": ["820a31558c","x"],
+"comics/level-zero/026.webp": ["144e7c725b","x"],
+"comics/level-zero/027.webp": ["be3e78ca8f","x"],
+"comics/level-zero/028.webp": ["f1bcac5d09","x"],
+"comics/level-zero/029.webp": ["310ece8fd3","x"],
+"comics/level-zero/030.webp": ["886167d441","x"],
+"comics/level-zero/031.webp": ["ef4b4b0249","x"],
+"comics/level-zero/032.webp": ["0168974e51","x"],
+"comics/level-zero/033.webp": ["ddb1138c73","x"],
+"comics/level-zero/034.webp": ["49a63feb4e","x"],
+"comics/level-zero/035.webp": ["55885934c0","x"],
+"comics/level-zero/036.webp": ["d2fd0002db","x"],
+"comics/level-zero/037.webp": ["77e8b99ad7","x"],
+"comics/level-zero/038.webp": ["cd74981d93","x"],
+"comics/level-zero/039.webp": ["0f45df4fc0","x"],
+"comics/level-zero/040.webp": ["78da8f343e","x"],
+"comics/level-zero/041.webp": ["4839bf11ca","x"],
+"comics/level-zero/042.webp": ["0099778369","x"],
+"comics/level-zero/043.webp": ["832ba8546b","x"],
+"comics/level-zero/044.webp": ["545896ec64","x"],
+"comics/level-zero/045.webp": ["b01624b0f2","x"],
+"comics/level-zero/046.webp": ["a2f9af2522","x"],
+"comics/level-zero/047.webp": ["79c3b12e15","x"],
+"comics/level-zero/048.webp": ["a6a4b296d1","x"],
+"comics/level-zero/049.webp": ["b876637cfd","x"],
+"comics/level-zero/050.webp": ["bff72ade9f","x"],
+"comics/level-zero/051.webp": ["169a07012f","x"],
+"comics/level-zero/052.webp": ["bb7bf11128","x"],
+"comics/level-zero/053.webp": ["096ca0c9af","x"],
+"comics/level-zero/054.webp": ["f64e70ce59","x"],
+"comics/level-zero/055.webp": ["bc106ea000","x"],
+"comics/level-zero/056.webp": ["d4b1238f5b","x"],
+"comics/level-zero/057.webp": ["1f63798349","x"],
+"comics/level-zero/058.webp": ["b8b6a4b658","x"],
+"comics/level-zero/059.webp": ["e3dde70dac","x"],
+"comics/level-zero/060.webp": ["ad777d3949","x"],
+"comics/level-zero/061.webp": ["b4953bac82","x"],
+"comics/level-zero/062.webp": ["11b753ddf1","x"],
+"comics/level-zero/063.webp": ["3495da2671","x"],
+"comics/level-zero/064.webp": ["92ca23663a","x"],
+"comics/level-zero/065.webp": ["58789ccd27","x"],
+"comics/level-zero/066.webp": ["7e571dfcef","x"],
+"comics/level-zero/067.webp": ["a04681207b","x"],
+"comics/level-zero/068.webp": ["d51bfabf12","x"],
+"comics/level-zero/069.webp": ["aac4c077c5","x"],
+"comics/level-zero/070.webp": ["e860a703b5","x"],
+"comics/level-zero/071.webp": ["cbd1d28643","x"],
+"comics/level-zero/072.webp": ["367d0adc6b","x"],
+"comics/level-zero/073.webp": ["e6c5a8d3b0","x"],
+"comics/level-zero/074.webp": ["b43b1e7092","x"],
+"comics/level-zero/075.webp": ["11863a447a","x"],
+"comics/level-zero/076.webp": ["8a27f0db99","x"],
+"comics/level-zero/077.webp": ["535214cffa","x"],
+"comics/level-zero/078.webp": ["8e9d79cec6","x"],
+"comics/level-zero/079.webp": ["9736546eb1","x"],
+"comics/level-zero/080.webp": ["de66f4fd19","x"],
+"comics/level-zero/081.webp": ["5916ba8810","x"],
+"comics/level-zero/082.webp": ["4eb3406efc","x"],
+"comics/level-zero/083.webp": ["2f198b53b4","x"],
+"comics/level-zero/084.webp": ["61613ec283","x"],
+"comics/level-zero/085.webp": ["a49b0003c6","x"],
+"comics/level-zero/086.webp": ["fcdda24fe8","x"],
+"comics/level-zero/087.webp": ["847d6344fb","x"],
+"comics/level-zero/088.webp": ["1f42fe095c","x"],
+"comics/level-zero/089.webp": ["9fdce8c48e","x"],
+"comics/level-zero/090.webp": ["69ddcf6b88","x"],
+"comics/level-zero/091.webp": ["0cdaeca3a1","x"],
+"comics/level-zero/092.webp": ["41221641b2","x"],
+"comics/level-zero/093.webp": ["e15708f0d7","x"],
+"comics/level-zero/094.webp": ["d8e9d1676b","x"],
+"comics/level-zero/095.webp": ["a33bf83f3f","x"],
+"comics/level-zero/096.webp": ["0038ca2d0e","x"],
+"comics/level-zero/097.webp": ["9ac2dc149c","x"],
+"comics/level-zero/098.webp": ["2348db6808","x"],
+"comics/level-zero/099.webp": ["1628ccd88c","x"],
+"comics/level-zero/100.webp": ["b9a2fc99d9","x"],
+"comics/level-zero/101.webp": ["19ce4c0b46","x"],
+"comics/level-zero/102.webp": ["f9b1071467","x"],
+"comics/level-zero/103.webp": ["1f6c788bbb","x"],
+"comics/level-zero/104.webp": ["c7e4f89d34","x"],
+"comics/level-zero/105.webp": ["b6e30d0190","x"],
+"comics/level-zero/106.webp": ["3d88fc67ff","x"],
+"comics/level-zero/107.webp": ["b222603a7f","x"],
+"comics/level-zero/108.webp": ["6cddd7ed19","x"],
+"comics/level-zero/109.webp": ["309e20da4c","x"],
+"comics/level-zero/110.webp": ["9326ab7b2b","x"],
+"comics/level-zero/111.webp": ["03e72229ee","x"],
+"comics/level-zero/112.webp": ["7085efce08","x"],
+"comics/level-zero/113.webp": ["db152d024a","x"],
+"comics/level-zero/114.webp": ["15151f84a2","x"],
+"comics/level-zero/115.webp": ["37a12e604d","x"],
+"comics/level-zero/116.webp": ["ffd62cc216","x"],
+"comics/level-zero/117.webp": ["d712d166b9","x"],
+"comics/level-zero/118.webp": ["fa073f374b","x"],
+"comics/level-zero/119.webp": ["4b48765e1e","x"],
+"comics/level-zero/120.webp": ["a0a419ead5","x"],
+"comics/level-zero/121.webp": ["10d22491fc","x"],
+"comics/level-zero/122.webp": ["44a73a725b","x"],
+"comics/level-zero/123.webp": ["84ede71571","x"],
+"comics/level-zero/124.webp": ["f51786fa86","x"],
+"comics/level-zero/125.webp": ["12dd912678","x"],
+"comics/level-zero/126.webp": ["9c48080a2d","x"],
+"comics/level-zero/127.webp": ["2892ae1c43","x"],
+"comics/level-zero/128.webp": ["400b516955","x"],
+"comics/level-zero/129.webp": ["3f20a16e18","x"],
+"comics/level-zero/130.webp": ["245e5c623c","x"],
+"comics/level-zero/131.webp": ["fd2c051dc7","x"],
+"comics/level-zero/132.webp": ["9cbbed4e2c","x"],
+"comics/level-zero/133.webp": ["eaf2530385","x"],
+"comics/level-zero/134.webp": ["7d2b6bb476","x"],
+"comics/level-zero/135.webp": ["80bab4d0c2","x"],
+"comics/level-zero/136.webp": ["c8f87cdcfe","x"],
+"comics/level-zero/137.webp": ["0dc6b2119c","x"],
+"comics/level-zero/138.webp": ["4a1e7673dd","x"],
+"comics/level-zero/139.webp": ["7ec0303ea7","x"],
+"comics/level-zero/140.webp": ["a237e24c0f","x"],
+"comics/level-zero/141.webp": ["aa1cd91b60","x"],
+"comics/level-zero/142.webp": ["5b53246f97","x"],
+"comics/level-zero/143.webp": ["b23e9d64c7","x"],
+"comics/level-zero/144.webp": ["387e294b07","x"],
+"comics/level-zero/145.webp": ["6ab6b431fb","x"],
+"comics/level-zero/146.webp": ["53b244885b","x"],
+"comics/level-zero/147.webp": ["a40af2766b","x"],
+"comics/level-zero/148.webp": ["2b338cc287","x"],
+"comics/level-zero/149.webp": ["82929eb389","x"],
+"comics/level-zero/150.webp": ["fbd9dadec9","x"],
+"comics/level-zero/151.webp": ["ac8d0653a1","x"],
+"comics/level-zero/152.webp": ["9efddb52de","x"],
+"comics/level-zero/153.webp": ["e004f4f081","x"],
+"comics/level-zero/154.webp": ["621697e99b","x"],
+"comics/level-zero/155.webp": ["e92be474ad","x"],
+"comics/level-zero/156.webp": ["64e3abb9cf","x"],
+"comics/level-zero/157.webp": ["99df145789","x"],
+"comics/level-zero/158.webp": ["02aa0a0a93","x"],
+"comics/level-zero/159.webp": ["9baad53201","x"],
+"comics/level-zero/160.webp": ["1c2b90edc5","x"],
+"comics/level-zero/161.webp": ["50050266a2","x"],
+"comics/level-zero/162.webp": ["25da18ee8a","x"],
+"comics/level-zero/163.webp": ["f35515d28b","x"],
+"comics/level-zero/164.webp": ["70067f7ba7","x"],
+"comics/level-zero/165.webp": ["ab986b211b","x"],
+"comics/level-zero/166.webp": ["22673f74c1","x"],
+"comics/level-zero/167.webp": ["cd6095b0f2","x"],
+"comics/level-zero/168.webp": ["1a53e8d9c5","x"],
+"comics/level-zero/169.webp": ["7f507e1b08","x"],
+"comics/level-zero/170.webp": ["64968124d1","x"],
+"comics/level-zero/171.webp": ["b650501106","x"],
+"comics/level-zero/172.webp": ["d34ef6765d","x"],
+"comics/level-zero/173.webp": ["c90f109b98","x"],
+"comics/level-zero/174.webp": ["522fcccb88","x"],
+"comics/level-zero/175.webp": ["b2ce589344","x"],
+"comics/level-zero/176.webp": ["f115539470","x"],
+"comics/level-zero/177.webp": ["dadc0a4661","x"],
+"comics/level-zero/178.webp": ["723b092787","x"],
+"comics/level-zero/179.webp": ["8f931c9293","x"],
+"comics/level-zero/180.webp": ["a7219e6e6d","x"],
+"comics/level-zero/181.webp": ["ce5ea82694","x"],
+"comics/level-zero/182.webp": ["24f07e9ad5","x"],
+"comics/level-zero/183.webp": ["4f6caf8f0a","x"],
+"comics/level-zero/184.webp": ["860283b412","x"],
+"comics/level-zero/185.webp": ["d4ae7dcdaa","x"],
+"comics/level-zero/186.webp": ["7331f88aa5","x"],
+"comics/level-zero/187.webp": ["7b41ecc3b1","x"],
+"comics/level-zero/188.webp": ["607efdef69","x"],
+"comics/level-zero/189.webp": ["74b21f4970","x"],
+"comics/level-zero/190.webp": ["a4d774d46f","x"],
+"comics/level-zero/191.webp": ["0b4f3f755e","x"],
+"comics/level-zero/192.webp": ["0c5c64c05b","x"],
+"comics/level-zero/193.webp": ["4011b1cd4c","x"],
+"comics/level-zero/194.webp": ["3a8e7139a6","x"],
+"comics/level-zero/195.webp": ["9e397e34ec","x"],
+"comics/level-zero/196.webp": ["ea704e608b","x"],
+"comics/level-zero/197.webp": ["8936bc7b2e","x"],
+"comics/level-zero/198.webp": ["8c5cf1df3d","x"],
+"comics/level-zero/199.webp": ["a182b34248","x"],
+"comics/level-zero/200.webp": ["63bed6f51c","x"],
+"comics/level-zero/201.webp": ["bb60547921","x"],
+"comics/level-zero/202.webp": ["fac7b454b3","x"],
+"comics/level-zero/203.webp": ["eb98bf74d1","x"],
+"comics/level-zero/204.webp": ["eeab721ba8","x"],
+"comics/level-zero/205.webp": ["fd1f440291","x"],
+"comics/level-zero/206.webp": ["0ded95b853","x"],
+"comics/level-zero/207.webp": ["c50670ee82","x"],
+"comics/level-zero/208.webp": ["b15ed95f34","x"],
+"comics/level-zero/209.webp": ["7c770cf85b","x"],
+"comics/level-zero/210.webp": ["9020749fa0","x"],
+"comics/spike/001.webp": ["65e2461606","x"],
+"comics/spike/002.webp": ["9fb2c37349","x"],
+"comics/spike/003.webp": ["780c1c3e5f","p"],
+"comics/spike/004.webp": ["74dca7c9a6","x"],
+"comics/spike/005.webp": ["2dcc9d362a","p"],
+"comics/spike/006.webp": ["d0b26f8ec9","x"],
+"comics/spike/007.webp": ["19357a05ac","p"],
+"comics/spike/008.webp": ["213f9e7866","x"],
+"comics/spike/009.webp": ["a4645dc257","x"],
+"comics/spike/010.webp": ["0110ce5296","x"],
+"comics/spike/011.webp": ["0a406ccf12","x"],
+"comics/spike/012.webp": ["1d9d5397c0","x"],
+"comics/spike/013.webp": ["d633cb1521","x"],
+"comics/spike/014.webp": ["1087da4eb4","x"],
+"comics/spike/015.webp": ["cf76f9fbc1","x"],
+"comics/spike/016.webp": ["1f85fbd1b8","x"],
+"comics/spike/017.webp": ["0e25bb8694","x"],
+"comics/spike/018.webp": ["39522e7ad6","x"],
+"comics/spike/019.webp": ["32953b945f","x"],
+"comics/spike/020.webp": ["12d67880a7","x"],
+"comics/spike/021.webp": ["9acca64c12","x"],
+"comics/spike/022.webp": ["b14eb20be2","x"],
+"comics/spike/023.webp": ["8d106e25e0","x"],
+"comics/spike/024.webp": ["e30de26e02","x"],
+"comics/spike/025.webp": ["c25bc17528","x"],
+"comics/spike/026.webp": ["36a7df21f7","x"],
+"comics/spike/027.webp": ["4e4367e4d5","x"],
+"comics/spike/028.webp": ["2ba5381f6f","x"],
+"comics/spike/029.webp": ["530b7ef467","x"],
+"comics/spike/030.webp": ["6a89874d7a","x"],
+"comics/spike/031.webp": ["f3a7faec21","x"],
+"comics/spike/032.webp": ["ddc1b014d1","x"],
+"comics/spike/033.webp": ["11170160b3","x"],
+"comics/spike/034.webp": ["2b648fdabe","x"],
+"comics/spike/035.webp": ["60fb716a9e","x"],
+"comics/spike/036.webp": ["51365e5710","x"],
+"comics/spike/037.webp": ["240d418a9e","x"],
+"comics/spike/038.webp": ["1eea9f3df6","x"],
+"comics/spike/039.webp": ["9a0d3f56de","x"],
+"comics/spike/040.webp": ["4c77ba8f37","x"],
+"comics/spike/041.webp": ["62f2bd881f","x"],
+"comics/spike/042.webp": ["605c0870ea","x"],
+"comics/spike/043.webp": ["55506ab977","x"],
+"comics/spike/044.webp": ["fc9056f809","x"],
+"comics/spike/045.webp": ["d4cfd72e44","x"],
+"comics/spike/046.webp": ["a58a7da731","x"],
+"comics/spike/047.webp": ["1c20321d07","x"],
+"comics/spike/048.webp": ["dadccbae8f","x"],
+"comics/spike/049.webp": ["4acf3ac038","x"],
+"comics/spike/050.webp": ["ed241a2b6d","x"],
+"comics/spike/051.webp": ["b2d2f9acee","x"],
+"comics/spike/052.webp": ["28f949e157","x"],
+"comics/spike/053.webp": ["14b95049ac","x"],
+"comics/spike/054.webp": ["2ca7a9da55","x"],
+"comics/spike/055.webp": ["a83b1cb0d9","x"],
+"comics/spike/056.webp": ["8c7a8416e2","x"],
+"comics/spike/057.webp": ["8eabc0b04e","x"],
+"comics/spike/058.webp": ["8d883dcdfc","x"],
+"comics/spike/059.webp": ["3b88565a1c","x"],
+"comics/spike/060.webp": ["56c5667d52","x"],
+"css/style.css": ["78a0bc4712","c"],
+"docs/a-level-graduation-2025.pdf": ["e27795409f","d"],
+"docs/alu-trimester-1-results-2026.pdf": ["95f0a66525","d"],
+"docs/alx-certificate.pdf": ["660102738b","d"],
+"docs/alx-cyber-security.pdf": ["1886c2a924","d"],
+"docs/alx-freelancer-academy.pdf": ["7a0c742f65","d"],
+"docs/best-organised-project-2024.pdf": ["23852221ad","d"],
+"docs/boys-camp-2025.pdf": ["3cb6575e3c","d"],
+"docs/diploma-science-distinction-2025.pdf": ["b28e4d6517","d"],
+"docs/mother-mary-internship-2024.pdf": ["33e51509e0","d"],
+"docs/rwanda-fda-internship-2024.pdf": ["72a677fe77","d"],
+"docs/youth-digital-literacy-2023.pdf": ["0189d7f2fa","d"],
+"favicon.svg": ["aa28d398df","c"],
+"fonts/anton-latin-400-normal.woff2": ["d0fa07ff63","c"],
+"fonts/instrument-serif-latin-400-italic.woff2": ["5a51946dff","c"],
+"fonts/instrument-serif-latin-400-normal.woff2": ["5eb09b5ac0","c"],
+"fonts/manrope-latin-wght-normal.woff2": ["8c2def024c","c"],
+"img/apple-touch-icon.png": ["75bd02d89d","p"],
+"img/arnan-bw.jpg": ["1aadc209ae","p"],
+"img/arnan-colour-depth.png": ["6a1a545f67","p"],
+"img/arnan-colour.jpg": ["b8402d08c7","p"],
+"img/cover-level-zero.webp": ["d98c3ab182","p"],
+"img/cover-spike.webp": ["242310bc76","p"],
+"img/icon-192.png": ["9fd72f30d2","p"],
+"img/icon-512.png": ["41d297fffd","p"],
+"img/icon-maskable-512.png": ["a11e53f9ee","p"],
+"img/og.jpg": ["df49e2d490","p"],
+"img/p-afriq-2.jpg": ["1aa0eb0e84","p"],
+"img/p-afriq.jpg": ["a5690762ab","p"],
+"img/p-apad-2.jpg": ["2559bc58e3","p"],
+"img/p-apad.jpg": ["a8fbc9f2d3","p"],
+"img/p-f1-2.jpg": ["64efe88381","p"],
+"img/p-f1.jpg": ["1526871df1","p"],
+"img/p-ganza-2.jpg": ["5d65c78dda","p"],
+"img/p-ganza.jpg": ["1c186a763d","p"],
+"img/p-inyange-2.jpg": ["602db3c1b0","p"],
+"img/p-inyange.jpg": ["a04693a34c","p"],
+"img/p-isiganwa-2.jpg": ["5dba231525","p"],
+"img/p-isiganwa.jpg": ["bfb5e1685f","p"],
+"img/p-maison-arnan-2.jpg": ["809aae04dd","p"],
+"img/p-maison-arnan.jpg": ["9899c70fae","p"],
+"img/p-robot-2.jpg": ["083d761e07","p"],
+"img/p-robot.jpg": ["b6f7ce6f71","p"],
+"img/p-rwandair-2.jpg": ["2657ed9cc4","p"],
+"img/p-rwandair.jpg": ["c0939b8908","p"],
+"img/p-sixfold-2.jpg": ["ffcdb55ccf","p"],
+"img/p-sixfold.jpg": ["c33131abb5","p"],
+"img/p-umucyo-2.jpg": ["f2a457a862","p"],
+"img/p-umucyo.jpg": ["bf82ef5aa1","p"],
+"img/p-visit-2.jpg": ["7ba0a1336c","p"],
+"img/p-visit.jpg": ["884539c1b2","p"],
+"img/vb-arnan.webp": ["8385b62fb4","p"],
+"img/vb-medals.webp": ["611b293f51","p"],
+"img/vb-trophy.webp": ["848696b9b6","p"],
+"index.html": ["625b6e91ad","c"],
+"js/about3d.js": ["738e4e785c","c"],
+"js/app.js": ["88ddbdb943","c"],
+"js/boot.js": ["8d7c8db4eb","c"],
+"js/head.js": ["0dc32c75c3","c"],
+"js/pwa.js": ["55fb175224","c"],
+"manifest.webmanifest": ["2ee3c7ef09","c"],
+"vendor/ScrollTrigger.min.js": ["b5bb360661","c"],
+"vendor/gsap.min.js": ["3d1bea374a","c"],
+"vendor/lenis.min.js": ["757d080648","c"],
+"vendor/matter.min.js": ["72d30be0f5","c"]
+};
 
-self.addEventListener('install', function(e){
-  e.waitUntil(caches.open(CORE).then(function(c){ return c.addAll(CORE_FILES); }).then(function(){ return self.skipWaiting(); }));
+var STORE = NAME + '-offline';
+var ROOT = new URL('./', self.location).href;
+var offlineUntil = 0;
+var busy = {};
+
+function key(p) { return ROOT + '__saved/' + FILES[p][0] + '/' + p; }
+function address(p) {
+  if (p === 'index.html') return ROOT;
+  return ROOT + (CLEAN ? p.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') : p);
+}
+// Which of our files does this address mean?
+function find(url) {
+  if (url.href.indexOf(ROOT) !== 0) return null;
+  var p;
+  try { p = decodeURIComponent(url.pathname.slice(new URL(ROOT).pathname.length)); } catch (e) { return null; }
+  var tries = [p, p + '.html', p.replace(/\/?$/, '/index.html').replace(/^\//, '')];
+  for (var i = 0; i < tries.length; i++) if (Object.prototype.hasOwnProperty.call(FILES, tries[i])) return tries[i];
+  return null;
+}
+function saved(p) {
+  return caches.open(STORE).then(function (c) { return c.match(key(p)); });
+}
+function put(p, res) {
+  return caches.open(STORE).then(function (c) { return c.put(key(p), res); });
+}
+// Download one file into the offline copy, unless it is there already.
+function save(p, mode) {
+  if (busy[p]) return busy[p];
+  return (busy[p] = saved(p).then(function (hit) {
+    if (hit) return;
+    return fetch(address(p), { cache: mode || 'no-cache' }).then(function (res) {
+      if (!res.ok || res.status !== 200) throw new Error(p + ' ' + res.status);
+      if (!res.redirected) return put(p, res);
+      return res.blob().then(function (b) { return put(p, new Response(b, { headers: res.headers })); });
+    });
+  }).then(function () { delete busy[p]; }, function (e) { delete busy[p]; throw e; }));
+}
+// Several files, a few at a time; one that fails is simply tried again next visit.
+function saveAll(list) {
+  var next = 0;
+  function run() {
+    if (next >= list.length) return Promise.resolve();
+    return save(list[next++]).catch(function () {}).then(run);
+  }
+  return Promise.all([run(), run(), run()]);
+}
+function group(g) { return Object.keys(FILES).filter(function (p) { return FILES[p][1] === g; }); }
+
+// Phone and computer versions of one picture or film: name-m, name-s and name.
+function forScreen(list, small) {
+  return list.filter(function (p) {
+    var m = /^(.*?)(-m)?(\.\w+)$/.exec(p);
+    if (m[2]) return small || !FILES[m[1] + m[3]];
+    return !small || !(FILES[m[1] + '-m' + m[3]] || FILES[m[1] + '-s' + m[3]]);
+  });
+}
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(Promise.all(group('c').map(function (p) { return save(p); })).then(function () { return self.skipWaiting(); }));
 });
 
-self.addEventListener('activate', function(e){
-  e.waitUntil(caches.keys().then(function(keys){
-    return Promise.all(keys.filter(function(k){ return k.indexOf('ag-') === 0 && k !== CORE && k !== COMICS; })
-      .map(function(k){ return caches.delete(k); }));
-  }).then(function(){ return self.clients.claim(); }));
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (names) {
+    return Promise.all(names.filter(function (n) {
+      return OLD.some(function (o) { return n.indexOf(o) === 0; });
+    }).map(function (n) { return caches.delete(n); }));
+  }).then(function () { return caches.open(STORE); }).then(function (c) {
+    var keep = {};
+    Object.keys(FILES).forEach(function (p) { keep[encodeURI(key(p))] = 1; });
+    return c.keys().then(function (rs) {
+      return Promise.all(rs.map(function (r) { return keep[r.url] ? null : c.delete(r); }));
+    });
+  }).then(function () { return self.clients.claim(); }));
 });
 
-self.addEventListener('message', function(e){
-  if (e.data !== 'cache-comics') return;
-  e.waitUntil(caches.open(COMICS).then(function(c){
-    return COMIC_FILES.reduce(function(p, f){
-      return p.then(function(){
-        return c.match(f).then(function(hit){ return hit || c.add(f).catch(function(){}); });
+self.addEventListener('message', function (e) {
+  var d = e.data || {};
+  if (d.pictures) {
+    e.waitUntil(saveAll(forScreen(group('p'), d.small).concat(group('d'))).then(function () {
+      return d.big ? saveAll(forScreen(group('x'), d.small)) : null;
+    }));
+  }
+  if (d.film) {
+    var p = find(new URL(d.film, ROOT));
+    if (p) e.waitUntil(save(p, 'force-cache').catch(function () {}));
+  }
+});
+
+// Films are asked for in pieces; cut the piece out of the saved film.
+function piece(req, res) {
+  var m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
+  if (!m) return res;
+  return res.blob().then(function (b) {
+    var size = b.size, a = m[1] ? +m[1] : Math.max(0, size - +m[2]);
+    var z = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+    if (a >= size) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+    return new Response(b.slice(a, z + 1), { status: 206, headers: {
+      'Content-Type': res.headers.get('Content-Type') || 'video/mp4', 'Content-Length': String(z - a + 1),
+      'Content-Range': 'bytes ' + a + '-' + z + '/' + size, 'Accept-Ranges': 'bytes' } });
+  });
+}
+
+// Internet first. No answer (or none within 7 seconds) and a saved copy exists: use that.
+function fresh(req, p, page) {
+  var copy = function () { return p ? saved(p) : Promise.resolve(); };
+  var net = function () {
+    // An address with ?v= changes whenever its file does; anything else is checked with the server.
+    if (page || /[?&]v=/.test(req.url)) return fetch(req);
+    return fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' });
+  };
+  if (!page && Date.now() < offlineUntil) return copy().then(function (hit) { return hit || net(); });
+  return new Promise(function (ok, no) {
+    var done = false;
+    function useCopy(err) {
+      return copy().then(function (hit) {
+        if (hit && !done) { done = true; if (page) offlineUntil = Date.now() + 20000; ok(hit); }
+        else if (err && !done) { done = true; no(err); }
       });
-    }, Promise.resolve());
-  }));
-});
+    }
+    var timer = setTimeout(useCopy, 7000);
+    net().then(function (res) {
+      clearTimeout(timer);
+      if (page) offlineUntil = 0;
+      if (!done) { done = true; ok(res); }
+    }, function (err) { clearTimeout(timer); useCopy(err); });
+  });
+}
 
-self.addEventListener('fetch', function(e){
+// A picture that was never saved: another size of it, or an empty one instead of a broken icon.
+function standIn(p, req) {
+  if (req.destination !== 'image') return Response.error();
+  var m = /^(.*?)(-m|-s|-hd)?(\.\w+)$/.exec(p || ''), tries = [];
+  if (m) ['', '-hd', '-m', '-s'].forEach(function (s) { var q = m[1] + s + m[3]; if (q !== p && FILES[q]) tries.push(q); });
+  return tries.reduce(function (w, q) { return w.then(function (hit) { return hit || saved(q); }); }, Promise.resolve())
+    .then(function (hit) {
+      return hit || new Response('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="9"/>', { headers: { 'Content-Type': 'image/svg+xml' } });
+    });
+}
+
+self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== location.origin) return;
+  if (url.origin !== self.location.origin) return;
+  var p = find(url);
 
   if (req.mode === 'navigate') {
-    // Pages: try the network first (fresh content), fall back to the saved copy offline.
-    e.respondWith(fetch(req).then(function(res){
-      var copy = res.clone();
-      caches.open(CORE).then(function(c){ c.put('./', copy); });
-      return res;
-    }).catch(function(){ return caches.match('./', {ignoreSearch:true}); }));
+    if (p && !/\.html$/.test(p)) { // a document opened in its own tab
+      e.respondWith(fetch(req).catch(function () { return saved(p).then(function (hit) { return hit || Response.error(); }); }));
+      return;
+    }
+    e.respondWith(fresh(req, p || 'index.html', true));
     return;
   }
+  if (!p) return;
+  if (/\.(html|css|js|mjs|json|webmanifest)$/.test(p)) { e.respondWith(fresh(req, p, false)); return; }
 
-  // Files: saved copy first, otherwise download and save it for next time.
-  e.respondWith(caches.match(req, {ignoreSearch:true}).then(function(hit){
-    if (hit) return hit;
-    return fetch(req).then(function(res){
-      if (res.ok && res.type === 'basic') {
+  e.respondWith(saved(p).then(function (hit) {
+    if (hit) return req.headers.has('range') ? piece(req, hit) : hit;
+    return fetch(req).then(function (res) {
+      if (res.status === 200 && res.type === 'basic') {
         var copy = res.clone();
-        var name = url.pathname.indexOf('/comics/') !== -1 ? COMICS : CORE;
-        caches.open(name).then(function(c){ c.put(req, copy); });
+        e.waitUntil(put(p, copy).catch(function () {}));
       }
       return res;
-    });
+    }, function () { return standIn(p, req); });
   }));
 });
