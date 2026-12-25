@@ -4,7 +4,7 @@
      picture is downloaded again and an unchanged one never is.
    - Films, comics and other big files: saved once the visitor has opened them. */
 var NAME = 'arnan';
-var VERSION = '52deac2b39';
+var VERSION = '79e9e2e4e0';
 var CLEAN = true;
 var OLD = ['ag-core-', 'ag-comics-', 'f1-core-', 'f1-video-'];
 // path: [fingerprint, group]  c = pages, code, fonts  p = pictures  d = documents  x = big files
@@ -333,7 +333,7 @@ var FILES = {
 "img/vb-arnan.webp": ["8385b62fb4","p"],
 "img/vb-medals.webp": ["611b293f51","p"],
 "img/vb-trophy.webp": ["848696b9b6","p"],
-"index.html": ["caf41b4929","c"],
+"index.html": ["f93be5c326","c"],
 "js/about3d.js": ["738e4e785c","c"],
 "js/app.js": ["d21d9b098f","c"],
 "js/boot.js": ["8d7c8db4eb","c"],
