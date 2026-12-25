@@ -1,5 +1,7 @@
 # Arnan Ganza Mutajiri: portfolio
 
+Live: https://arnan.is-a.dev
+
 Static site (no build step). Deploy on Vercel with the framework preset set to "Other"; `index.html` is at the root.
 
 - `js/head.js`: the pixel-block portrait (assembles, breaks under the cursor, explodes on scroll)
