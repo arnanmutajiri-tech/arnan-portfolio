@@ -40,15 +40,18 @@
   });
 
   /* ---------- Nav hide/show + active ---------- */
+  // On touch screens the back-to-top button only shows while scrolling back up, so it never covers text.
+  var coarse = matchMedia('(pointer: coarse)').matches, goingUp = false;
   var nav = $('#nav'), lastY = 0, toTop = $('#toTop'), ring = $('#ringFg');
   function onScroll(){
     var y = window.scrollY || window.pageYOffset;
     if (nav) nav.classList.toggle('hide', y > 300 && y > lastY + 2 && !navLinks.classList.contains('open'));
     if (y < lastY - 2 || y < 300) nav && nav.classList.remove('hide');
+    if (Math.abs(y - lastY) > 2) goingUp = y < lastY;
     lastY = y;
     var max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? y/max : 0;
     if (ring) ring.style.strokeDashoffset = String(113.1*(1-p));
-    if (toTop) toTop.classList.toggle('show', y > innerHeight);
+    if (toTop) toTop.classList.toggle('show', y > innerHeight && (!coarse || goingUp));
   }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
   if (ST){

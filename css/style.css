@@ -411,3 +411,6 @@ html.lenis,html.lenis body{height:auto}
 .also.early .also-list span{display:block}
 .early-link{display:inline-block;margin-top:12px;margin-right:16px;font-size:14px;font-weight:700;color:#a8360f;text-decoration:none}
 .early-link:hover,.early-link:focus-visible{text-decoration:underline}
+
+/* fingers: roomier small links */
+@media (pointer:coarse){.early-link{display:inline-block;padding-block:.6rem;margin-block:-.2rem}#nav .brand{padding:.6rem;margin:-.6rem}}
