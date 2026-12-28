@@ -4,7 +4,7 @@
      picture is downloaded again and an unchanged one never is.
    - Films, comics and other big files: saved once the visitor has opened them. */
 var NAME = 'arnan';
-var VERSION = '6a3a35611d';
+var VERSION = '141fcf6fd6';
 var CLEAN = true;
 var OLD = ['ag-core-', 'ag-comics-', 'f1-core-', 'f1-video-'];
 // path: [fingerprint, group]  c = pages, code, fonts  p = pictures  d = documents  x = big files
@@ -279,7 +279,7 @@ var FILES = {
 "comics/spike/058.webp": ["8d883dcdfc","x"],
 "comics/spike/059.webp": ["3b88565a1c","x"],
 "comics/spike/060.webp": ["56c5667d52","x"],
-"css/style.css": ["63223d8aae","c"],
+"css/style.css": ["7049a91138","c"],
 "docs/a-level-graduation-2025.pdf": ["e27795409f","d"],
 "docs/alu-trimester-1-results-2026.pdf": ["95f0a66525","d"],
 "docs/alx-certificate.pdf": ["660102738b","d"],
@@ -333,7 +333,7 @@ var FILES = {
 "img/vb-arnan.webp": ["8385b62fb4","p"],
 "img/vb-medals.webp": ["611b293f51","p"],
 "img/vb-trophy.webp": ["848696b9b6","p"],
-"index.html": ["120c748c8a","c"],
+"index.html": ["bd7834107e","c"],
 "js/about3d.js": ["738e4e785c","c"],
 "js/app.js": ["d21d9b098f","c"],
 "js/boot.js": ["8d7c8db4eb","c"],
