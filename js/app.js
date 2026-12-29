@@ -299,7 +299,7 @@
   (function(){
     var reader = $('#reader'); if (!reader) return;
     var COMICS = {
-      'spike': {title:'SPIKE', n:60, dir:'comics/spike/', mode:'paged'},
+      'sky-seven': {title:'SKY SEVEN, Arc 1', n:50, dir:'comics/sky-seven/', mode:'paged'},
       'level-zero': {title:'Level Zero: The Eclipse', n:210, dir:'comics/level-zero/', mode:'scroll'}
     };
     var body = $('#readerBody'), title = $('#readerTitle'), count = $('#readerCount'), prog = $('#readerProg');
