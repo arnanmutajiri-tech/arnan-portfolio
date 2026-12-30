@@ -358,8 +358,6 @@ html.lenis,html.lenis body{height:auto}
 .rd-body.scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .rd-strip{width:min(100%,640px);margin:0 auto;padding:0 0 60px}
 .rd-strip img{display:block;width:100%;height:auto;aspect-ratio:580/1039;background:#111}
-html.tv .rd-strip{width:100%}
-html.tv .rd-body.scroll{scroll-behavior:auto}
 .rd-end{text-align:center;color:var(--mute);padding:30px 0 0;font-size:14px}
 .rd-nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:rgba(255,255,255,.08);font-size:20px;z-index:3;transition:background .2s,opacity .2s}
 .rd-nav:hover{background:var(--ember);color:#000}
@@ -437,3 +435,14 @@ html.tv .rd-body.scroll{scroll-behavior:auto}
 /* TV: cards one after another (no stacking), so the remote moves in reading order */
 html.tv .card{position:relative;top:auto;margin-bottom:48px}
 html.tv .to-top{display:none}
+/* TV comics: an open book that fits the screen; the bar becomes two small corner labels */
+html.tv .reader .rd-bar{position:absolute;inset:0 0 auto 0;z-index:4;border:0;padding:14px 18px;pointer-events:none}
+html.tv .reader .rd-title{display:none}
+html.tv .reader .rd-count{margin:0;font-size:13px;opacity:.6}
+html.tv .reader .rd-close{margin-left:auto;pointer-events:auto;width:38px;height:38px;font-size:15px;opacity:.7}
+html.tv .reader .rd-progress{position:absolute;left:0;right:0;bottom:0;z-index:4}
+html.tv .rd-body.paged{padding:0;gap:4px;height:100vh}
+html.tv .rd-body.paged img{max-height:100vh;border-radius:0;box-shadow:none}
+html.tv .rd-body.paged.two img{max-width:50%}
+html.tv .rd-body.paged img[hidden]{display:none}
+html.tv .rd-nav{opacity:.45}

@@ -317,15 +317,24 @@
         }
       } catch(e){}
     }
-    var cur = null, page = 1, img = null, lastFocus = null, io = null, busy = false;
+    var cur = null, page = 1, img = null, img2 = null, lastFocus = null, io = null, busy = false;
     function src(i){ return cur.dir + String(i).padStart(3,'0') + '.webp'; }
-    function setCount(i){ count.textContent = 'Page ' + i + ' / ' + cur.n; prog.style.width = (i/cur.n*100) + '%'; }
+    function setCount(i, j){ count.textContent = (j ? 'Pages ' + i + '-' + j : 'Page ' + i) + ' / ' + cur.n; prog.style.width = ((j || i)/cur.n*100) + '%'; }
+    // On a TV two pages sit side by side like an open book (the cover alone), each as tall as the screen.
+    function step(dir){
+      if (!cur.spread) return show(page + dir, dir);
+      if (dir > 0) show(page === 1 ? 2 : page + 2, 1); else show(page <= 2 ? 1 : page - 2, -1);
+    }
     function preload(i){ if (i >= 1 && i <= cur.n){ var im = new Image(); im.src = src(i); } }
     function show(i, dir){
       if (i < 1 || i > cur.n || busy) return;
       var go = function(){
-        page = i; img.src = src(i); img.alt = cur.title + ', page ' + i; setCount(i);
-        prev.disabled = i === 1; next.disabled = i === cur.n; preload(i+1); preload(i+2);
+        page = i; img.src = src(i); img.alt = cur.title + ', page ' + i;
+        var j = cur.spread && i > 1 && i < cur.n ? i + 1 : 0;
+        if (img2){ img2.hidden = !j; if (j){ img2.src = src(j); img2.alt = cur.title + ', page ' + j; } }
+        body.classList.toggle('two', !!j);
+        setCount(i, j);
+        prev.disabled = i === 1; next.disabled = (j || i) >= cur.n; preload(i+2); preload(i+3);
       };
       if (!dir || rm || !gsap){ go(); return; }
       busy = true;
@@ -336,13 +345,14 @@
     }
     function open(key){
       var c = COMICS[key]; if (!c) return;
-      // On a TV every comic reads top to bottom, full width, and Down moves on.
-      cur = {}; for (var k in c) cur[k] = c[k]; if (onTV) cur.mode = 'scroll';
+      // On a TV every comic opens as an open book that fits the screen; Down and Up turn the pages.
+      cur = {}; for (var k in c) cur[k] = c[k]; if (onTV){ cur.mode = 'paged'; cur.spread = true; }
       lastFocus = document.activeElement;
       title.textContent = cur.title; body.innerHTML = ''; body.className = 'rd-body ' + cur.mode;
       reader.classList.toggle('is-scroll', cur.mode === 'scroll');
       if (cur.mode === 'paged'){
         img = new Image(); img.decoding = 'async'; img.draggable = false; body.appendChild(img);
+        img2 = null; if (cur.spread){ img2 = new Image(); img2.decoding = 'async'; img2.draggable = false; img2.hidden = true; body.appendChild(img2); }
         show(1);
       } else {
         var strip = document.createElement('div'); strip.className = 'rd-strip';
@@ -371,30 +381,30 @@
     }
     $$('[data-comic]').forEach(function(b){ b.addEventListener('click', function(){ open(b.getAttribute('data-comic')); }); });
     closeBtn.addEventListener('click', close);
-    prev.addEventListener('click', function(){ show(page-1, -1); });
-    next.addEventListener('click', function(){ show(page+1, 1); });
+    prev.addEventListener('click', function(){ step(-1); });
+    next.addEventListener('click', function(){ step(1); });
     body.addEventListener('click', function(e){
       if (!cur || cur.mode !== 'paged') return;
-      var r = body.getBoundingClientRect(); if (e.clientX - r.left < r.width/2) show(page-1, -1); else show(page+1, 1);
+      var r = body.getBoundingClientRect(); if (e.clientX - r.left < r.width/2) step(-1); else step(1);
     });
     var sx = null;
     body.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
     body.addEventListener('touchend', function(e){
       if (sx === null || !cur || cur.mode !== 'paged') return;
       var dx = e.changedTouches[0].clientX - sx; sx = null;
-      if (Math.abs(dx) > 50){ if (dx < 0) show(page+1, 1); else show(page-1, -1); }
+      if (Math.abs(dx) > 50){ if (dx < 0) step(1); else step(-1); }
     }, {passive:true});
     document.addEventListener('keydown', function(e){
       if (reader.hidden) return;
       if (e.key === 'Escape'){ close(); return; }
-      if (onTV && cur.mode === 'scroll'){
-        var step = body.clientHeight * 0.85, k = e.key, kc = e.keyCode;
-        if (k === 'ArrowDown' || k === 'Down' || k === 'PageDown' || kc === 40){ e.preventDefault(); body.scrollBy(0, step); return; }
-        if (k === 'ArrowUp' || k === 'Up' || k === 'PageUp' || kc === 38){ e.preventDefault(); body.scrollBy(0, -step); return; }
+      if (onTV && cur.mode === 'paged'){
+        var k = e.key, kc = e.keyCode;
+        if (k === 'ArrowDown' || k === 'Down' || k === 'PageDown' || kc === 40){ e.preventDefault(); step(1); return; }
+        if (k === 'ArrowUp' || k === 'Up' || k === 'PageUp' || kc === 38){ e.preventDefault(); step(-1); return; }
       }
       if (cur.mode === 'paged'){
-        if (e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); show(page+1, 1); }
-        if (e.key === 'ArrowLeft'){ e.preventDefault(); show(page-1, -1); }
+        if (e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); step(1); }
+        if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); }
       }
       if (e.key === 'Tab'){
         var f = $$('button:not([disabled])', reader).filter(function(x){ return x.offsetParent !== null; });
