@@ -299,11 +299,24 @@
   (function(){
     var reader = $('#reader'); if (!reader) return;
     var COMICS = {
-      'sky-seven': {title:'SKY SEVEN, Arc 1', n:50, dir:'comics/sky-seven/', mode:'paged'},
-      'level-zero': {title:'Level Zero: The Eclipse', n:210, dir:'comics/level-zero/', mode:'scroll'}
+      'sky-seven': {title:'SKY SEVEN, Arc 1', n:50, dir:'comics/sky-seven/', mode:'paged', ar:'900/1200', end:'End of Arc 1. Arc 2, the National League, comes next.'},
+      'level-zero': {title:'Level Zero: The Eclipse', n:210, dir:'comics/level-zero/', mode:'scroll', ar:'580/1039', end:'End of chapter 3. More coming.'}
     };
     var body = $('#readerBody'), title = $('#readerTitle'), count = $('#readerCount'), prog = $('#readerProg');
     var prev = $('#readerPrev'), next = $('#readerNext'), closeBtn = $('#readerClose');
+    var onTV = document.documentElement.classList.contains('tv'), wentFull = false;
+    function goFull(on){
+      var r = document.documentElement;
+      try {
+        if (on && !document.fullscreenElement && !document.webkitFullscreenElement){
+          var f = r.requestFullscreen || r.webkitRequestFullscreen; if (!f) return;
+          var p = f.call(r); wentFull = true; if (p && p.catch) p.catch(function(){ wentFull = false; });
+        } else if (!on && wentFull){
+          wentFull = false; var x = document.exitFullscreen || document.webkitExitFullscreen;
+          if (x && (document.fullscreenElement || document.webkitFullscreenElement)){ var q = x.call(document); if (q && q.catch) q.catch(function(){}); }
+        }
+      } catch(e){}
+    }
     var cur = null, page = 1, img = null, lastFocus = null, io = null, busy = false;
     function src(i){ return cur.dir + String(i).padStart(3,'0') + '.webp'; }
     function setCount(i){ count.textContent = 'Page ' + i + ' / ' + cur.n; prog.style.width = (i/cur.n*100) + '%'; }
@@ -322,7 +335,9 @@
       }});
     }
     function open(key){
-      cur = COMICS[key]; if (!cur) return;
+      var c = COMICS[key]; if (!c) return;
+      // On a TV every comic reads top to bottom, full width, and Down moves on.
+      cur = {}; for (var k in c) cur[k] = c[k]; if (onTV) cur.mode = 'scroll';
       lastFocus = document.activeElement;
       title.textContent = cur.title; body.innerHTML = ''; body.className = 'rd-body ' + cur.mode;
       reader.classList.toggle('is-scroll', cur.mode === 'scroll');
@@ -333,9 +348,9 @@
         var strip = document.createElement('div'); strip.className = 'rd-strip';
         for (var i=1; i<=cur.n; i++){
           var im = document.createElement('img'); im.loading = i < 4 ? 'eager' : 'lazy'; im.decoding = 'async';
-          im.src = src(i); im.alt = cur.title + ', page ' + i; im.setAttribute('data-i', i); strip.appendChild(im);
+          im.src = src(i); im.alt = cur.title + ', page ' + i; im.style.aspectRatio = cur.ar; im.setAttribute('data-i', i); strip.appendChild(im);
         }
-        var end = document.createElement('p'); end.className = 'rd-end'; end.textContent = 'End of chapter 3. More coming.'; strip.appendChild(end);
+        var end = document.createElement('p'); end.className = 'rd-end'; end.textContent = cur.end; strip.appendChild(end);
         body.appendChild(strip); body.scrollTop = 0; setCount(1);
         io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) setCount(+e.target.getAttribute('data-i')); }); }, {root:body, rootMargin:'-45% 0px -45% 0px'});
         $$('img', strip).forEach(function(im){ io.observe(im); });
@@ -344,11 +359,12 @@
       if (lenis) lenis.stop();
       document.documentElement.classList.add('reading');
       closeBtn.focus();
+      if (onTV) goFull(true);
       if (gsap && !rm) gsap.fromTo(reader, {autoAlpha:0}, {autoAlpha:1, duration:.3});
     }
     function close(){
       if (reader.hidden) return;
-      reader.hidden = true; body.innerHTML = ''; if (io){ io.disconnect(); io = null; }
+      reader.hidden = true; body.innerHTML = ''; if (onTV) goFull(false); if (io){ io.disconnect(); io = null; }
       if (lenis) lenis.start();
       document.documentElement.classList.remove('reading');
       if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -371,6 +387,11 @@
     document.addEventListener('keydown', function(e){
       if (reader.hidden) return;
       if (e.key === 'Escape'){ close(); return; }
+      if (onTV && cur.mode === 'scroll'){
+        var step = body.clientHeight * 0.85, k = e.key, kc = e.keyCode;
+        if (k === 'ArrowDown' || k === 'Down' || k === 'PageDown' || kc === 40){ e.preventDefault(); body.scrollBy(0, step); return; }
+        if (k === 'ArrowUp' || k === 'Up' || k === 'PageUp' || kc === 38){ e.preventDefault(); body.scrollBy(0, -step); return; }
+      }
       if (cur.mode === 'paged'){
         if (e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); show(page+1, 1); }
         if (e.key === 'ArrowLeft'){ e.preventDefault(); show(page-1, -1); }

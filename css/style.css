@@ -358,6 +358,8 @@ html.lenis,html.lenis body{height:auto}
 .rd-body.scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .rd-strip{width:min(100%,640px);margin:0 auto;padding:0 0 60px}
 .rd-strip img{display:block;width:100%;height:auto;aspect-ratio:580/1039;background:#111}
+html.tv .rd-strip{width:100%}
+html.tv .rd-body.scroll{scroll-behavior:auto}
 .rd-end{text-align:center;color:var(--mute);padding:30px 0 0;font-size:14px}
 .rd-nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:rgba(255,255,255,.08);font-size:20px;z-index:3;transition:background .2s,opacity .2s}
 .rd-nav:hover{background:var(--ember);color:#000}

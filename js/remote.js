@@ -90,7 +90,7 @@
       return;
     }
     var dir = DIR[k] || CODE[e.keyCode]; if (!dir) return;
-    if (openDialog() && (dir === 'left' || dir === 'right') && openDialog().querySelector('img')) return; // a viewer turns pages with left and right
+    if (openDialog() && openDialog().querySelector('img')) return; // a picture viewer (the comic reader) handles the arrows itself
     if (move(dir)) e.preventDefault();
   }, true);
 })();
