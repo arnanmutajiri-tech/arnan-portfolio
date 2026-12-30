@@ -432,3 +432,6 @@ html.lenis,html.lenis body{height:auto}
 .cert.has-verify{gap:10px}
 .cert-verify{font-size:13px;font-weight:700;color:var(--ember);text-decoration:none;align-self:flex-start;border-bottom:1px solid rgba(255,91,46,.5)}
 .cert-verify:hover,.cert-verify:focus-visible{border-color:var(--ember)}
+/* TV: cards one after another (no stacking), so the remote moves in reading order */
+html.tv .card{position:relative;top:auto;margin-bottom:48px}
+html.tv .to-top{display:none}
