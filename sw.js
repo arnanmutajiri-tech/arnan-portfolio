@@ -4,7 +4,7 @@
      picture is downloaded again and an unchanged one never is.
    - Films, comics and other big files: saved once the visitor has opened them. */
 var NAME = 'arnan';
-var VERSION = '244061c1fd';
+var VERSION = '86d3050264';
 var CLEAN = true;
 var OLD = ['ag-core-', 'ag-comics-', 'f1-core-', 'f1-video-'];
 // path: [fingerprint, group]  c = pages, code, fonts  p = pictures  d = documents  x = big files
@@ -223,52 +223,72 @@ var FILES = {
 "comics/sky-seven/002.webp": ["d3903315b6","x"],
 "comics/sky-seven/003.webp": ["44558d67a4","x"],
 "comics/sky-seven/004.webp": ["ba63b79847","x"],
-"comics/sky-seven/005.webp": ["2a38a013d0","x"],
-"comics/sky-seven/006.webp": ["d5c5ceffd5","x"],
-"comics/sky-seven/007.webp": ["270e063c79","x"],
-"comics/sky-seven/008.webp": ["fe66607974","x"],
-"comics/sky-seven/009.webp": ["89bb5a4b6b","x"],
-"comics/sky-seven/010.webp": ["780087e1c5","x"],
-"comics/sky-seven/011.webp": ["10eb0a3aed","x"],
-"comics/sky-seven/012.webp": ["85a4cde39a","p"],
-"comics/sky-seven/013.webp": ["bbfe57a7ac","x"],
-"comics/sky-seven/014.webp": ["d214458202","x"],
-"comics/sky-seven/015.webp": ["e02648a58f","x"],
-"comics/sky-seven/016.webp": ["6eb4db0396","x"],
-"comics/sky-seven/017.webp": ["85b8e73621","x"],
-"comics/sky-seven/018.webp": ["99a502dae8","x"],
-"comics/sky-seven/019.webp": ["25ee1de1c9","x"],
-"comics/sky-seven/020.webp": ["09db69697d","x"],
-"comics/sky-seven/021.webp": ["8e0b4bb8ac","x"],
-"comics/sky-seven/022.webp": ["558844dfda","x"],
-"comics/sky-seven/023.webp": ["f4aa7ed5a9","x"],
-"comics/sky-seven/024.webp": ["135ac9d1a5","x"],
-"comics/sky-seven/025.webp": ["9df53f9e0f","x"],
-"comics/sky-seven/026.webp": ["4b279ceb1d","x"],
-"comics/sky-seven/027.webp": ["a06cf126f7","x"],
-"comics/sky-seven/028.webp": ["4cb5ecadec","x"],
-"comics/sky-seven/029.webp": ["375126d031","x"],
-"comics/sky-seven/030.webp": ["f71ad93cfa","x"],
-"comics/sky-seven/031.webp": ["a50e8b2f10","x"],
-"comics/sky-seven/032.webp": ["ba7bd07ced","x"],
-"comics/sky-seven/033.webp": ["a9618afb12","x"],
-"comics/sky-seven/034.webp": ["43c9792c4f","x"],
-"comics/sky-seven/035.webp": ["e7066e3752","x"],
-"comics/sky-seven/036.webp": ["d72f9449a5","x"],
-"comics/sky-seven/037.webp": ["a42a4e44f1","x"],
-"comics/sky-seven/038.webp": ["7084395ec7","x"],
-"comics/sky-seven/039.webp": ["d581190d9e","x"],
-"comics/sky-seven/040.webp": ["5a8aeb59a6","x"],
-"comics/sky-seven/041.webp": ["4bfd86c5ef","p"],
-"comics/sky-seven/042.webp": ["f710457e28","x"],
-"comics/sky-seven/043.webp": ["60f0ffeefd","x"],
-"comics/sky-seven/044.webp": ["07a1837ef9","x"],
-"comics/sky-seven/045.webp": ["06c234d3c3","x"],
-"comics/sky-seven/046.webp": ["ddfafe6840","x"],
-"comics/sky-seven/047.webp": ["b098585509","p"],
-"comics/sky-seven/048.webp": ["24b2c7f4fa","x"],
-"comics/sky-seven/049.webp": ["6544449070","x"],
-"comics/sky-seven/050.webp": ["f138dd57a5","x"],
+"comics/sky-seven/005.webp": ["7a3976924d","x"],
+"comics/sky-seven/006.webp": ["94cd5a1ce7","x"],
+"comics/sky-seven/007.webp": ["2a38a013d0","x"],
+"comics/sky-seven/008.webp": ["d5c5ceffd5","x"],
+"comics/sky-seven/009.webp": ["270e063c79","x"],
+"comics/sky-seven/010.webp": ["fe66607974","x"],
+"comics/sky-seven/011.webp": ["89bb5a4b6b","x"],
+"comics/sky-seven/012.webp": ["780087e1c5","x"],
+"comics/sky-seven/013.webp": ["10eb0a3aed","x"],
+"comics/sky-seven/014.webp": ["85a4cde39a","p"],
+"comics/sky-seven/015.webp": ["bbfe57a7ac","x"],
+"comics/sky-seven/016.webp": ["d214458202","x"],
+"comics/sky-seven/017.webp": ["e02648a58f","x"],
+"comics/sky-seven/018.webp": ["6eb4db0396","x"],
+"comics/sky-seven/019.webp": ["85b8e73621","x"],
+"comics/sky-seven/020.webp": ["99a502dae8","x"],
+"comics/sky-seven/021.webp": ["af36dfbce0","x"],
+"comics/sky-seven/022.webp": ["e90c37f6f3","x"],
+"comics/sky-seven/023.webp": ["09db69697d","x"],
+"comics/sky-seven/024.webp": ["8e0b4bb8ac","x"],
+"comics/sky-seven/025.webp": ["558844dfda","x"],
+"comics/sky-seven/026.webp": ["2bd74bd661","x"],
+"comics/sky-seven/027.webp": ["50d7cbdde7","x"],
+"comics/sky-seven/028.webp": ["f4aa7ed5a9","x"],
+"comics/sky-seven/029.webp": ["3989a1ef1e","x"],
+"comics/sky-seven/030.webp": ["a23cc71cb6","x"],
+"comics/sky-seven/031.webp": ["4e03a56304","x"],
+"comics/sky-seven/032.webp": ["ed5ffdfa20","x"],
+"comics/sky-seven/033.webp": ["9df53f9e0f","x"],
+"comics/sky-seven/034.webp": ["4b279ceb1d","x"],
+"comics/sky-seven/035.webp": ["a06cf126f7","x"],
+"comics/sky-seven/036.webp": ["4cb5ecadec","x"],
+"comics/sky-seven/037.webp": ["ab1a2f5f62","x"],
+"comics/sky-seven/038.webp": ["0bffb24f31","x"],
+"comics/sky-seven/039.webp": ["375126d031","x"],
+"comics/sky-seven/040.webp": ["f71ad93cfa","x"],
+"comics/sky-seven/041.webp": ["76d8508652","x"],
+"comics/sky-seven/042.webp": ["a50e8b2f10","x"],
+"comics/sky-seven/043.webp": ["ba7bd07ced","x"],
+"comics/sky-seven/044.webp": ["a9618afb12","x"],
+"comics/sky-seven/045.webp": ["43c9792c4f","x"],
+"comics/sky-seven/046.webp": ["e7066e3752","x"],
+"comics/sky-seven/047.webp": ["6dc48adee6","x"],
+"comics/sky-seven/048.webp": ["cb4ead1be5","x"],
+"comics/sky-seven/049.webp": ["e8d377400e","p"],
+"comics/sky-seven/050.webp": ["c1a72df1d5","x"],
+"comics/sky-seven/051.webp": ["7084395ec7","x"],
+"comics/sky-seven/052.webp": ["99424fb1c0","x"],
+"comics/sky-seven/053.webp": ["0c6f307a6b","x"],
+"comics/sky-seven/054.webp": ["67dfb5a908","x"],
+"comics/sky-seven/055.webp": ["289fcbe3eb","x"],
+"comics/sky-seven/056.webp": ["3e182bb5a7","x"],
+"comics/sky-seven/057.webp": ["5a8aeb59a6","x"],
+"comics/sky-seven/058.webp": ["465f6a9b7d","x"],
+"comics/sky-seven/059.webp": ["f710457e28","x"],
+"comics/sky-seven/060.webp": ["6f7625097d","x"],
+"comics/sky-seven/061.webp": ["07a1837ef9","x"],
+"comics/sky-seven/062.webp": ["06c234d3c3","x"],
+"comics/sky-seven/063.webp": ["1486173ca7","x"],
+"comics/sky-seven/064.webp": ["ddfafe6840","x"],
+"comics/sky-seven/065.webp": ["b098585509","p"],
+"comics/sky-seven/066.webp": ["1c6f6a9768","x"],
+"comics/sky-seven/067.webp": ["727ff81f1f","x"],
+"comics/sky-seven/068.webp": ["298243e303","x"],
+"comics/sky-seven/069.webp": ["1ebb5ae61f","x"],
+"comics/sky-seven/070.webp": ["f138dd57a5","x"],
 "css/remote.css": ["624a0b573b","c"],
 "css/style.css": ["4a53ebccac","c"],
 "docs/a-level-graduation-2025.pdf": ["e27795409f","d"],
@@ -324,12 +344,12 @@ var FILES = {
 "img/vb-arnan.webp": ["8385b62fb4","p"],
 "img/vb-medals.webp": ["611b293f51","p"],
 "img/vb-trophy.webp": ["848696b9b6","p"],
-"index.html": ["8923b2fcb8","c"],
+"index.html": ["2009174cbb","c"],
 "js/about3d.js": ["738e4e785c","c"],
-"js/app.js": ["7b7cf3db06","c"],
+"js/app.js": ["796cb1480f","c"],
 "js/boot.js": ["2898591efa","c"],
 "js/head.js": ["0dc32c75c3","c"],
-"js/pwa.js": ["55fb175224","c"],
+"js/pwa.js": ["432d408596","c"],
 "js/remote.js": ["614d9ebd45","c"],
 "manifest.webmanifest": ["2ee3c7ef09","c"],
 "vendor/ScrollTrigger.min.js": ["b5bb360661","c"],
@@ -386,10 +406,12 @@ function saveAll(list) {
 }
 function group(g) { return Object.keys(FILES).filter(function (p) { return FILES[p][1] === g; }); }
 
-// Phone and computer versions of one picture or film: name-m, name-s and name.
+// Phone, TV and computer versions of one picture or film: name-m or name-s, name-t and name. small: true, false or 'tv'.
 function forScreen(list, small) {
   return list.filter(function (p) {
-    var m = /^(.*?)(-m)?(\.\w+)$/.exec(p);
+    var m = /^(.*?)(-m|-t)?(\.\w+)$/.exec(p);
+    if (m[2] === '-t' && (FILES[m[1] + m[3]] || FILES[m[1] + '-m' + m[3]])) return small === 'tv';
+    if (small === 'tv' && FILES[m[1] + '-t' + m[3]]) return false;
     if (m[2]) return small || !FILES[m[1] + m[3]];
     return !small || !(FILES[m[1] + '-m' + m[3]] || FILES[m[1] + '-s' + m[3]]);
   });
@@ -469,8 +491,8 @@ function fresh(req, p, page) {
 // A picture that was never saved: another size of it, or an empty one instead of a broken icon.
 function standIn(p, req) {
   if (req.destination !== 'image') return Response.error();
-  var m = /^(.*?)(-m|-s|-hd)?(\.\w+)$/.exec(p || ''), tries = [];
-  if (m) ['', '-hd', '-m', '-s'].forEach(function (s) { var q = m[1] + s + m[3]; if (q !== p && FILES[q]) tries.push(q); });
+  var m = /^(.*?)(-m|-s|-t|-hd)?(\.\w+)$/.exec(p || ''), tries = [];
+  if (m) ['', '-hd', '-t', '-m', '-s'].forEach(function (s) { var q = m[1] + s + m[3]; if (q !== p && FILES[q]) tries.push(q); });
   return tries.reduce(function (w, q) { return w.then(function (hit) { return hit || saved(q); }); }, Promise.resolve())
     .then(function (hit) {
       return hit || new Response('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="9"/>', { headers: { 'Content-Type': 'image/svg+xml' } });

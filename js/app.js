@@ -299,7 +299,7 @@
   (function(){
     var reader = $('#reader'); if (!reader) return;
     var COMICS = {
-      'sky-seven': {title:'SKY SEVEN, Arc 1', n:50, dir:'comics/sky-seven/', mode:'paged', ar:'900/1200', end:'End of Arc 1. Arc 2, the National League, comes next.'},
+      'sky-seven': {title:'SKY SEVEN, Arc 1', n:70, dir:'comics/sky-seven/', mode:'paged', ar:'900/1200', end:'End of Arc 1. Arc 2, the National League, comes next.'},
       'level-zero': {title:'Level Zero: The Eclipse', n:210, dir:'comics/level-zero/', mode:'scroll', ar:'580/1039', end:'End of chapter 3. More coming.'}
     };
     var body = $('#readerBody'), title = $('#readerTitle'), count = $('#readerCount'), prog = $('#readerProg');
